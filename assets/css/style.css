@@ -1194,3 +1194,28 @@ footer {
 .section-flush {
   padding-top: 0;
 }
+
+/* ===== Cohesion pass ===== */
+/* Hero: compact two-column grid so text and photo read as one unit */
+.hero-section{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(2rem,6vw,5rem);align-content:start;align-items:center;padding-top:calc(var(--nav-h) + clamp(3rem,7vw,6rem));padding-bottom:4rem}
+.hero-section>:not(.hero-bg,.hero-grid-line,.hero-pfp-wrap){grid-column:1}
+.hero-pfp-wrap{position:relative;right:auto;top:auto;transform:none;grid-column:2;grid-row:1/span 4;width:clamp(200px,22vw,290px)}
+.hero-grid-line{display:none}
+.hero-stats{grid-column:1/-1!important}
+/* One card language everywhere */
+.project-card,.feature-card,.edu-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg)}
+.project-card:hover{border-color:var(--mint-dim)}
+.alt-section .project-card{background:var(--bg)}
+.card-tag{border-radius:var(--radius)}
+.btn-primary,.btn-ghost,.nav-resume{border-radius:var(--radius)}
+/* Quieter labels and tighter rhythm */
+.section-label::before,.hero-eyebrow::before{display:none}
+.section{padding-top:clamp(3.5rem,6vw,5rem);padding-bottom:clamp(3.5rem,6vw,5rem)}
+@media(max-width:768px){.hero-section{display:flex}.hero-pfp-wrap{width:170px;align-self:flex-start;margin-bottom:2rem;flex-shrink:0}}
+
+/* Long-form article */
+.article{max-width:68ch;margin:0 auto}
+.article h2{margin:2.5rem 0 .75rem}
+.article p,.article li{margin-bottom:1.1rem;color:var(--cream);line-height:1.8}
+.article ol{padding-left:1.25rem}
+.article a{color:var(--mint);text-decoration:underline}
